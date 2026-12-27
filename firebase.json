@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/.firebase/**",
+      "**/.wrangler/**",
+      "**/node_modules/**",
+      "README.md",
+      "RemotegharTech-production-handoff.zip"
+    ]
+  }
+}
