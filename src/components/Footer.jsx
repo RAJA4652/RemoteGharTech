@@ -1,0 +1,284 @@
+// import { Link } from "react-router-dom";
+
+// export default function Footer() {
+//   return (
+//     <>
+//       <footer className="site-footer">
+//         <div className="footer-main section-wrap">
+//           <div className="footer-brand">
+//             <Link className="brand" to="/">
+//               <img src="/assets/logo.png" alt="RemoteGharTech AI logo" />
+//               <span>remoteghar<span className="brand-accent">tech</span><small>Ideas into impact</small></span>
+//             </Link>
+//             <p>Thoughtful digital solutions for businesses ready to move forward.</p>
+//           </div>
+//           <div className="footer-links">
+//             <div>
+//               <b>Explore</b>
+//               <Link to="/services">Services</Link>
+//               <Link to="/about">About us</Link>
+//               <Link to="/pricing">Pricing</Link>
+//               <Link to="/terms">Terms &amp; Conditions</Link>
+//             </div>
+//             <div>
+//               <b>Get in touch</b>
+//               <a href="tel:+917250135815">+91 72501 35815</a>
+//               <a href="mailto:tech@team.remoteghar.com">tech@team.remoteghar.com</a>
+//               <a href="https://wa.me/917250135815" target="_blank" rel="noopener noreferrer">WhatsApp us ↗</a>
+//             </div>
+//           </div>
+//         </div>
+//         <div className="footer-bottom section-wrap">
+//           <span>© {new Date().getFullYear()} RemotegharTech. Made with intention.</span>
+//           <span>Digital, made personal.</span>
+//         </div>
+//       </footer>
+//       <a className="whatsapp-float" href="https://wa.me/917250135815" target="_blank" rel="noopener noreferrer" aria-label="Chat with RemotegharTech on WhatsApp">
+//         <img src="/assets/whatsapp.svg" alt="" />
+//       </a>
+//     </>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
+
+import { motion } from "framer-motion";
+
+import logo from "../../assets/logo.png";
+import watsappLogo from "../../assets/watsappLogo.svg";
+import InstaLogo from "../../assets/InstaLogo.svg";
+import LinkdinLogo from "../../assets/LinkdinLogo.svg";
+
+
+
+
+
+
+/* =====================
+   Animation Variants
+===================== */
+const container = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 },
+  },
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
+
+
+const Footer = () => {
+  const company = [
+    "About Us",
+    "Our Team",
+    "Career",
+    "Enquire",
+    "Confidentiality",
+    "Partner with Us",
+    "Testimonial",
+  ];
+
+  const services = [
+    "Website Development",
+    "Web3 Development",
+    "App Development",
+    "game Development",
+    "Video Editing",
+    "Adds run Development",
+  ];
+
+  const aiServices = [
+    "AI Development",
+    "Generative AI",
+    "LLM Development",
+    "AI Consulting",
+    "AI Agent Development",
+    "AI Chatbot Development",
+  ];
+
+  return (
+    <motion.footer
+      variants={container}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="bg-gradient-to-b from-[#050816] via-[#081045] to-[#1b2a6b] text-white mt-[2rem] sm:mt-[6rem] md:mt-[8rem] lg:mt-[10rem]"
+    >
+      <div className="w-full mx-auto px-6 py-10 sm:px-10 sm:py-12 md:py-16 lg:py-20">
+
+        {/* Top Section */}
+        <motion.div
+          variants={container}
+          className="flex flex-col items-start lg:flex-row lg:items-start lg:justify-between gap-8"
+        >
+          {/* Left */}
+          <motion.div variants={fadeUp} className="w-full flex-1">
+            <div className="flex items-center">
+              {/* LOGO WITH HOVER */}
+              <motion.img
+                src={logo}
+                alt="Dafnax"
+                className="h-14 w-auto cursor-pointer object-contain sm:h-16"
+                whileHover={{ scale: 1.1, rotate: -1 }}
+                transition={{ duration: 0.3 }}
+              />
+            </div>
+
+            <p className="mt-3 text-sm text-gray-200 max-w-md">
+              Where Ideas Meet Execution
+            </p>
+
+            <div className="flex items-center gap-4 mt-5">
+              <motion.a whileHover={{ scale: 1.15 }} href="https://wa.me/8877730018">
+                <img src={watsappLogo} alt="WhatsApp logo" className="h-6 w-6 object-contain" />
+              </motion.a>
+
+              <motion.a
+                whileHover={{ scale: 1.15 }}
+                href="#"
+              >
+                <img src={InstaLogo} alt="Instagram logo" className="h-6 w-6 object-contain" />
+              </motion.a>
+
+              <motion.a
+                whileHover={{ scale: 1.15 }}
+                href="https://www.linkedin.com/company/remotegharaitech/home/"
+              >
+                <img src={LinkdinLogo} alt="LinkedIn logo" className="h-6 w-6 object-contain" />
+              </motion.a>
+
+              <motion.a
+                whileHover={{ scale: 1.2 }}
+                href="#"
+                target="_blank"
+              >
+                <svg className="w-6 h-6 text-white hover:text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2H21l-6.56 7.5L22.5 22h-6.64l-5.2-6.8L4.5 22H2l7.02-8.02L1.5 2h6.8l4.7 6.2L18.244 2z" />
+                </svg>
+              </motion.a>
+
+              <motion.a
+                whileHover={{ scale: 1.15 }}
+                href="  https://www.google.com/maps/@30.7094727,76.6950896,335a,75y,163.14h,90t/data=!3m7!1e1!3m5!1sKGeSsK5ys4SHpDwiHo6A-g!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DKGeSsK5ys4SHpDwiHo6A-g%26yaw%3D163.14276!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </motion.a>
+            </div>
+          </motion.div>
+
+          {/* Locations */}
+          <motion.div variants={fadeUp} className="flex-shrink-0 flex gap-4">
+            <div className="hidden md:block border border-gray-500 rounded-lg p-4 w-40">
+              <h4 className="font-semibold text-white">India</h4>
+              <p className="text-sm text-gray-300 mt-2">
+                Mohali, officially Sahibzada Ajit Singh Nagar  district in Punjab, India,
+              </p>
+            </div>
+
+          </motion.div>
+        </motion.div>
+
+        <div className="border-t border-gray-600/30 my-8" />
+
+        {/* Links */}
+        <motion.div
+          variants={container}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+        >
+          <motion.div variants={fadeUp}>
+            <h5 className="text-lg mb-4">Company</h5>
+            <ul className="space-y-3 text-gray-300 text-sm">
+              {company.map((c) => (
+                <li key={c} className="hover:text-white cursor-pointer">{c}</li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div variants={fadeUp}>
+            <h5 className="text-lg mb-4">Services</h5>
+            <ul className="space-y-3 text-gray-300 text-sm">
+              {services.map((s) => (
+                <li key={s} className="hover:text-white cursor-pointer">{s}</li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div variants={fadeUp}>
+            <h5 className="text-lg mb-4">AI Services</h5>
+            <ul className="space-y-3 text-gray-300 text-sm">
+              {aiServices.map((a) => (
+                <li key={a} className="hover:text-white cursor-pointer">{a}</li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div variants={fadeUp}>
+            <h5 className="text-lg mb-4">Connect</h5>
+            <div className="text-sm text-gray-300 space-y-3">
+              <div className="flex items-center gap-2">
+                <svg className="h-4 w-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <a href="mailto:tech@team.remoteghar.com?subject=Quote Request&body=Hello RemoteGhrTech Team">
+                  tech@team.remoteghar.com
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2">
+
+                <span>Mon – Fri, 10am – 7pm</span>
+              </div>
+
+              <div className="pt-2">
+                <a href="https://wa.me/917250135815">
+                  <button className="px-8 py-3 bg-white text-[#0b1a3a] hover:bg-blue-400 rounded-md">
+                    Contact Us
+                  </button>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          className="mt-20 text-center text-sm text-gray-300   "
+        >
+          © 2026 RemotegharTech. Made with intention..
+        </motion.div>
+      </div>
+      <a className="whatsapp-float" href="https://wa.me/917250135815" target="_blank" rel="noopener noreferrer" aria-label="Chat with RemotegharTech on WhatsApp">
+        <img src="/assets/whatsapp.svg" alt="" />
+      </a>
+
+    </motion.footer>
+  );
+};
+
+
+export default Footer;
+
+
+

@@ -1,32 +1,38 @@
-# RemoteGharTech deployment
+# RemoteGharTech
 
-The website is static and can be deployed with Firebase Hosting. Contact forms send submissions directly from the visitor's browser to EmailJS; this project does not use a server-side contact Worker.
+A responsive React, Vite and Tailwind CSS website for RemotegharTech.
 
-## EmailJS configuration
+## Start locally
 
-The EmailJS service ID and template ID are in `app.js`. The Public Key belongs in the local `emailjs-config.js` file, which is excluded by `.gitignore`. Replace its placeholder with the key shown in **EmailJS Dashboard → Account → General → Public Key**. Do not paste the key into `app.js`, logs, or commits. The service and template IDs are not changed by setting this key.
+```bash
+npm install
+npm run dev
+```
 
-The contact form sends these template parameters:
+Open the local address printed by Vite.
 
-| Parameter | Form value |
-|---|---|
-| `name` | Visitor's name |
-| `email` | Visitor's email address |
-| `title` | The subject or selected service; defaults to `Website enquiry` |
-| `message` | Project details |
-| `time` | Submission time in ISO 8601 format |
+## Build
 
-The frontend sends exactly these five parameters. Configure the EmailJS template to use them, set the recipient address in the template, and set its Reply-To value to `{{email}}`.
+```bash
+npm run build
+npm run preview
+```
 
-In the EmailJS dashboard, restrict allowed origins to the website's production domain(s) and configure the account's available anti-spam protections. The EmailJS public key is visible to visitors by design; do not put a private key or other secret in `app.js`.
+## Project structure
 
-### Test locally
+- `src/components/` - shared header, footer, background and contact form
+- `src/pages/` - Home, Services, About, Pricing, Contact and Terms pages
+- `src/App.jsx` - application routes
+- `src/index.css` - Tailwind setup and existing global design styles
+- `styles.css` - shared website design and responsive styles
+- `assets/` - images and icons
 
-Do not open an HTML file directly from File Explorer (`file://`); EmailJS cannot authorize that origin. Instead, run `py -m http.server 8000` from this folder and open `http://localhost:8000`. Add `localhost` to the allowed origins in EmailJS while testing locally, or test on the deployed website. Remove the local origin from EmailJS when it is no longer needed.
+## Contact form
 
-## Deploy the website
+The contact form uses EmailJS. Create a `.env` file and add:
 
-1. Install or use the Firebase CLI and authenticate with `firebase login`.
-2. From this folder, run `firebase deploy --only hosting`.
+```env
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-The included `.firebaserc` selects the existing Firebase project.
+The service ID and template ID are configured in `src/components/ContactForm.jsx`.
