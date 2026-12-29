@@ -18,6 +18,25 @@ npm run build
 npm run preview
 ```
 
+## Deploy with Vercel
+
+The project is configured for Vercel in `vercel.json`:
+
+- Framework: Vite
+- Install command: `npm install`
+- Build command: `npm run build`
+- Output directory: `dist`
+- SPA routes are rewritten to `index.html`
+
+For GitHub-connected deployment:
+
+1. Import the existing `RAJA4652/RemoteGharTech` repository in the Vercel dashboard.
+2. Confirm the detected Vite preset and the build settings above.
+3. Add `VITE_EMAILJS_PUBLIC_KEY` in Vercel Project Settings under Environment Variables.
+4. Deploy from the `main` branch, or the repository's default branch.
+
+Vercel will create production and preview deployments automatically for pushes and pull requests after the GitHub integration is connected. Do not commit private keys; `VITE_EMAILJS_PUBLIC_KEY` is a public client-side value.
+
 ## Project structure
 
 - `src/components/` - shared header, footer, background and contact form

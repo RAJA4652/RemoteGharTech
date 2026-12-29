@@ -1,1 +1,4 @@
 emailjs-config.js
+.firebase/
+firebase-debug.log
+.vercel/
