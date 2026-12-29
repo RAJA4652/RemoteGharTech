@@ -84,7 +84,6 @@ export default function ContactForm({ className = "" }) {
       <button className="button button-dark form-submit" type="submit" disabled={sending}>
         <span>{sending ? "Sending…" : "Send your message"}</span><span aria-hidden="true">↗</span>
       </button>
-      <p className="form-note">Your enquiry is sent through EmailJS. This website does not store your form data.</p>
       <p className="form-status" role="status" data-state={statusState}>{status}</p>
     </form>
   );

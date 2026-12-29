@@ -308,9 +308,10 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 .footer-links a { color: #e0eaff; font-size: 14px; transition: color .2s, transform .2s; }
 .footer-links a:hover { color: #fff; transform: translateX(2px); }
 .footer-bottom { display: flex; justify-content: space-between; padding-block: 17px; color: #e0eaff; border-top: 1px solid rgb(226 238 255 / 28%); font-size: 13px; }
-.whatsapp-float { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: grid; width: 56px; height: 56px; place-items: center; background: #20b86a; border: 4px solid #ffffffdd; border-radius: 50%; box-shadow: 0 7px 22px #192b3a25; transition: transform .2s; }
+.whatsapp-float { position: fixed; z-index: 1000; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: grid; width: 56px; height: 56px; flex: 0 0 56px; place-items: center; visibility: visible; opacity: 1; background: #20b86a; border: 4px solid #ffffffdd; border-radius: 50%; box-shadow: 0 7px 22px #192b3a25; isolation: isolate; transition: transform .2s; }
 .whatsapp-float:hover { transform: scale(1.08); }
-.whatsapp-float img { display: block; width: 30px; height: 30px; }
+.whatsapp-float img,
+.whatsapp-float-icon { display: block; width: 30px; height: 30px; max-width: 30px; color: #fff; object-fit: contain; pointer-events: none; }
 .home-mascot { position: fixed; z-index: 19; top: 0; left: 0; width: 68px; height: 96px; opacity: 0; pointer-events: none; transform: translate3d(var(--mascot-x, -120px), var(--mascot-y, 0px), 0); transition: opacity .35s ease; will-change: transform; }
 .home-mascot.is-visible { opacity: 1; }
 .mascot-art { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 5px rgb(34 52 79 / 18%)); }
@@ -716,7 +717,8 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
   .tech-icon--browser { top: 68%; right: 0; }
   .tech-icon--mobile { top: 84%; left: 75%; }
   .tech-icon--automation { top: 34%; left: 78%; }
-  .whatsapp-float { right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; }
+  .whatsapp-float { right: max(14px, calc(env(safe-area-inset-right, 0px) + 14px)); bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 14px)); width: 52px; height: 52px; flex-basis: 52px; }
+  .whatsapp-float img { width: 28px; height: 28px; max-width: 28px; }
   .page-hero { padding-block: 73px 58px; }
   .terms-page-hero { padding-block: 52px 32px; }
   .page-intro { max-width: 480px; margin-top: 17px; font-size: 15px; }
