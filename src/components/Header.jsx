@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import logo from "../../assets/logo.png";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <Link className="brand" to="/" aria-label="RemotegharTech home">
-        <img src="/assets/logo.png" alt="RemoteGharTech AI logo" />
+        <img src={logo} alt="RemoteGharTech AI logo" />
         <span>
           remoteghar<span className="brand-accent">tech</span>
           <small>Ideas into impact</small>
